@@ -66,7 +66,9 @@ def poh(kut):               # похибка курсу в межах -180..180
 def yikhaty(kut, shv):      # П-регулятор курсу
     u = KP * poh(kut)
     u = max(-shv, min(shv, u))
-    tank.on(SpeedPercent(shv + u), SpeedPercent(shv - u))
+    l = max(-100, min(100, shv + u))     # Gears не приймає більше 100 %
+    p = max(-100, min(100, shv - u))
+    tank.on(SpeedPercent(l), SpeedPercent(p))
 
 
 # ---- контроль критерію через GPS (лінійка) ----
